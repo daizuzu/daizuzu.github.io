@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Space+Grotesk:wght@400&display=swap" rel="stylesheet">
-  <style>body{margin:0;background:#fdfdfb}</style>
+  <style>html,body{margin:0;min-height:100%;}body{width:100%;height:100vh;display:flex;justify-content:center;align-items:center;background:#f0f0f0;padding:20px;box-sizing:border-box;overflow:hidden;}</style>
 </head>
 <body>
 <div id="drawingsCategoryMockup">
@@ -16,16 +16,24 @@
     @import url("https://fonts.googleapis.com/css2?family=Fira+Code&family=Space+Grotesk:wght@400&display=swap");
 
     #drawingsCategoryMockup {
-      --paper: #fdfdfb;
+      --paper: #fff;
       --ink: #272727;
       --quiet: #777b79;
       --rule: #d7d8d4;
       --wash: #f1f1ee;
       box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      padding: 1.6rem clamp(1.1rem, 5vw, 4.25rem) 5rem;
+      max-width: 960px;
+      height: 90vh;
+      min-height: 0;
+      overflow: hidden;
+      padding: 1.6rem clamp(1.1rem, 3vw, 2rem) 1.5rem;
+      border-radius: 12px;
       background: var(--paper);
       color: var(--ink);
+      box-shadow: 0 0 10px rgba(0, 0, 0, .1);
       font-family: "Space Grotesk", Arial, sans-serif;
       font-weight: 400;
       line-height: 1.4;
@@ -37,6 +45,12 @@
 
     #drawingsCategoryMockup [hidden] { display: none !important; }
     #drawingsCategoryMockup a { color: inherit; text-decoration: none; }
+    #drawingsCategoryMockup > main {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding-bottom: 1.25rem;
+    }
 
     #drawingsCategoryMockup .site-header,
     #drawingsCategoryMockup .category-grid,
@@ -162,9 +176,9 @@
 
     #drawingsCategoryMockup .detail-view {
       box-sizing: border-box;
-      width: min(82vw, 1080px);
+      width: min(90vw, 900px);
       max-width: calc(100vw - 2rem);
-      max-height: 90vh;
+      max-height: 82vh;
       margin: auto;
       padding: clamp(1.1rem, 3vw, 2.5rem);
       border: 0;
@@ -266,9 +280,26 @@
       letter-spacing: .03em;
     }
 
+    @media (max-width: 768px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        align-items: flex-start;
+        overflow: auto;
+        padding: 12px;
+      }
+      #drawingsCategoryMockup {
+        height: auto;
+        min-height: 90vh;
+        overflow: visible;
+        padding: 1.2rem clamp(.8rem, 3vw, 1.4rem) 1.5rem;
+      }
+      #drawingsCategoryMockup > main { overflow: visible; }
+    }
+
     @media (max-width: 700px) {
-      #drawingsCategoryMockup { padding: 1.2rem 1rem 3.5rem; }
-      #drawingsCategoryMockup .site-header { align-items: flex-start; margin-bottom: 4.5rem; font-size: .73rem; }
+      #drawingsCategoryMockup { padding: 1.2rem 1rem 1rem; }
+      #drawingsCategoryMockup .site-header { align-items: flex-start; margin-bottom: 2rem; font-size: .73rem; }
       #drawingsCategoryMockup .site-nav { gap: .4rem .8rem; }
       #drawingsCategoryMockup .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
       #drawingsCategoryMockup .card-caption { display: block; min-height: 4.5rem; }
@@ -283,7 +314,7 @@
       #drawingsCategoryMockup .detail-view {
         width: min(92vw, 680px);
         max-width: calc(100vw - 2rem);
-        max-height: 90vh;
+        max-height: 82vh;
         padding: 1.1rem .9rem 1.6rem;
       }
       #drawingsCategoryMockup .single-layout { grid-template-columns: 1fr; }
