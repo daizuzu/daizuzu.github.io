@@ -282,19 +282,22 @@
 
     @media (max-width: 768px) {
       body {
-        height: auto;
+        height: 100vh;
         min-height: 100vh;
-        align-items: flex-start;
-        overflow: auto;
+        align-items: center;
+        overflow: hidden;
         padding: 12px;
       }
       #drawingsCategoryMockup {
-        height: auto;
-        min-height: 90vh;
-        overflow: visible;
+        height: 90vh;
+        min-height: 0;
+        overflow: hidden;
         padding: 1.2rem clamp(.8rem, 3vw, 1.4rem) 1.5rem;
       }
-      #drawingsCategoryMockup > main { overflow: visible; }
+      #drawingsCategoryMockup > main {
+        min-height: 0;
+        overflow: auto;
+      }
     }
 
     @media (max-width: 700px) {
