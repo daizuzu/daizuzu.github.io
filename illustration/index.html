@@ -280,6 +280,82 @@
       letter-spacing: .03em;
     }
 
+    #drawingsCategoryMockup .artwork img {
+      cursor: zoom-in;
+    }
+    #drawingsCategoryMockup .artwork img:focus-visible {
+      outline: 1px solid var(--quiet);
+      outline-offset: 4px;
+    }
+
+    #drawingsCategoryMockup .image-zoom {
+      width: min(94vw, 1240px);
+      max-width: calc(100vw - 1rem);
+      max-height: 94vh;
+      margin: auto;
+      padding: 1rem clamp(.75rem, 2vw, 1.5rem) 1.1rem;
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: auto;
+      box-shadow: 0 12px 60px rgba(0, 0, 0, .24);
+    }
+    #drawingsCategoryMockup .image-zoom::backdrop {
+      background: rgba(25, 25, 24, .82);
+      backdrop-filter: blur(4px);
+    }
+    #drawingsCategoryMockup .zoom-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: .7rem;
+    }
+    #drawingsCategoryMockup .zoom-button {
+      padding: .42rem .65rem;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--quiet);
+      font: .74rem "Fira Code", monospace;
+      letter-spacing: .03em;
+      cursor: pointer;
+    }
+    #drawingsCategoryMockup .zoom-button:hover,
+    #drawingsCategoryMockup .zoom-button:focus-visible {
+      color: var(--ink);
+      border-color: var(--quiet);
+    }
+    #drawingsCategoryMockup .zoom-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 80vh;
+      overflow: auto;
+    }
+    #drawingsCategoryMockup .zoom-stage.is-original-size {
+      display: block;
+    }
+    #drawingsCategoryMockup .zoom-image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+    #drawingsCategoryMockup .zoom-image.is-original-size {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+    #drawingsCategoryMockup .zoom-caption {
+      margin: .7rem 0 0;
+      color: var(--quiet);
+      font: .76rem "Fira Code", monospace;
+      letter-spacing: .03em;
+    }
+
     @media (max-width: 768px) {
       body {
         height: 100vh;
@@ -487,6 +563,17 @@
     </dialog>
   </main>
 
+  <dialog class="image-zoom" id="drawingImageZoom" aria-label="enlarged artwork">
+    <div class="zoom-controls">
+      <button class="zoom-button zoom-toggle" type="button" aria-pressed="false">original size</button>
+      <button class="zoom-button zoom-close" type="button" aria-label="close enlarged artwork">close ×</button>
+    </div>
+    <div class="zoom-stage">
+      <img class="zoom-image" alt="">
+    </div>
+    <p class="zoom-caption"></p>
+  </dialog>
+
   <script>
     (() => {
       const root = document.getElementById("drawingsCategoryMockup");
@@ -497,7 +584,67 @@
       const year = root.querySelector(".detail-year");
       const cards = [...root.querySelectorAll(".category-card")];
       const panels = [...root.querySelectorAll(".category-panel")];
+      const imageZoom = root.querySelector("#drawingImageZoom");
+      const zoomImage = imageZoom.querySelector(".zoom-image");
+      const zoomStage = imageZoom.querySelector(".zoom-stage");
+      const zoomCaption = imageZoom.querySelector(".zoom-caption");
+      const zoomToggle = imageZoom.querySelector(".zoom-toggle");
+      const zoomClose = imageZoom.querySelector(".zoom-close");
+      const artworkImages = [...root.querySelectorAll(".artwork img")];
+      let activeArtwork = null;
       let selectedCard = null;
+
+      function openArtwork(image) {
+        activeArtwork = image;
+        zoomImage.src = image.currentSrc || image.src;
+        zoomImage.alt = image.alt || "artwork";
+        zoomCaption.textContent = image.closest("figure")?.querySelector("figcaption")?.innerText || image.alt || "";
+        zoomImage.classList.remove("is-original-size");
+        zoomStage.classList.remove("is-original-size");
+        zoomToggle.setAttribute("aria-pressed", "false");
+        zoomToggle.textContent = "original size";
+        zoomStage.scrollTop = 0;
+        zoomStage.scrollLeft = 0;
+        imageZoom.showModal();
+        zoomClose.focus();
+      }
+
+      artworkImages.forEach(image => {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", `view larger: ${image.alt || "artwork"}`);
+        image.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openArtwork(image);
+          }
+        });
+      });
+
+      root.addEventListener("click", event => {
+        const image = event.target.closest(".artwork img");
+        if (image && root.contains(image)) openArtwork(image);
+      });
+
+      zoomToggle.addEventListener("click", () => {
+        const original = zoomImage.classList.toggle("is-original-size");
+        zoomStage.classList.toggle("is-original-size", original);
+        zoomToggle.setAttribute("aria-pressed", String(original));
+        zoomToggle.textContent = original ? "fit to frame" : "original size";
+        zoomStage.scrollTop = 0;
+        zoomStage.scrollLeft = 0;
+      });
+      zoomClose.addEventListener("click", () => imageZoom.close());
+      imageZoom.addEventListener("click", event => {
+        if (event.target === imageZoom) imageZoom.close();
+      });
+      imageZoom.addEventListener("close", () => {
+        zoomImage.removeAttribute("src");
+        zoomImage.classList.remove("is-original-size");
+        zoomStage.classList.remove("is-original-size");
+        if (activeArtwork) activeArtwork.focus();
+        activeArtwork = null;
+      });
       const years = {
         cats: "2021",
         "go-gay": "2021",
