@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfdfb">
+  <title>dai — drawings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Space+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <style>body{margin:0;background:#fdfdfb}</style>
+</head>
+<body>
+<div id="drawingsCategoryMockup">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Fira+Code&family=Space+Grotesk:wght@400&display=swap");
+
+    #drawingsCategoryMockup {
+      --paper: #fdfdfb;
+      --ink: #272727;
+      --quiet: #777b79;
+      --rule: #d7d8d4;
+      --wash: #f1f1ee;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 1.6rem clamp(1.1rem, 5vw, 4.25rem) 5rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Space Grotesk", Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    #drawingsCategoryMockup *,
+    #drawingsCategoryMockup *::before,
+    #drawingsCategoryMockup *::after { box-sizing: border-box; }
+
+    #drawingsCategoryMockup [hidden] { display: none !important; }
+    #drawingsCategoryMockup a { color: inherit; text-decoration: none; }
+
+    #drawingsCategoryMockup .site-header,
+    #drawingsCategoryMockup .category-grid,
+    #drawingsCategoryMockup .detail-view {
+      width: min(100%, 1200px);
+      margin-inline: auto;
+    }
+
+    #drawingsCategoryMockup .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: clamp(3rem, 7vw, 5rem);
+      color: var(--quiet);
+      font-family: "Fira Code", monospace;
+      font-size: .82rem;
+      letter-spacing: .06em;
+    }
+
+    #drawingsCategoryMockup .brand { color: var(--ink); }
+    #drawingsCategoryMockup .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem 1.6rem;
+    }
+
+    #drawingsCategoryMockup .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+      gap: clamp(2rem, 4.5vw, 4rem) clamp(1rem, 2.6vw, 2.25rem);
+    }
+
+    #drawingsCategoryMockup .category-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #drawingsCategoryMockup .category-card:focus-visible,
+    #drawingsCategoryMockup .back-link:focus-visible,
+    #drawingsCategoryMockup .artwork:focus-visible {
+      outline: 1px solid var(--quiet);
+      outline-offset: 5px;
+    }
+
+    #drawingsCategoryMockup .card-image-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: clamp(18rem, 30vw, 31rem);
+      aspect-ratio: auto;
+      overflow: hidden;
+      background: var(--wash);
+      flex: 0 0 auto;
+    }
+
+    #drawingsCategoryMockup .card-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .35s ease, opacity .3s ease;
+    }
+
+    #drawingsCategoryMockup .category-card:hover .card-image,
+    #drawingsCategoryMockup .category-card:focus-visible .card-image {
+      transform: scale(1.025);
+      opacity: .9;
+    }
+
+    /* Crop the quiet border inside this source image, while keeping the card frame unchanged. */
+    #drawingsCategoryMockup .category-card[data-category="dirtyweet"] .card-image { transform: scale(1.18); }
+    #drawingsCategoryMockup .category-card[data-category="dirtyweet"]:hover .card-image,
+    #drawingsCategoryMockup .category-card[data-category="dirtyweet"]:focus-visible .card-image {
+      transform: scale(1.21);
+      opacity: .9;
+    }
+
+    #drawingsCategoryMockup .card-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .75rem;
+      min-height: 4rem;
+      padding-top: .9rem;
+      margin-top: .9rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    #drawingsCategoryMockup .card-title {
+      margin: 0;
+      font-size: clamp(1rem, 1.7vw, 1.35rem);
+      line-height: 1.2;
+      font-weight: 400;
+      letter-spacing: -.02em;
+    }
+
+    #drawingsCategoryMockup .card-meta,
+    #drawingsCategoryMockup .artwork-year {
+      flex: 0 0 auto;
+      color: var(--quiet);
+      font-family: "Fira Code", monospace;
+      font-size: .75rem;
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+
+    #drawingsCategoryMockup .detail-view { min-height: 60vh; }
+
+    #drawingsCategoryMockup .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: .8rem;
+      margin-bottom: clamp(3rem, 7vw, 5rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    #drawingsCategoryMockup .back-link {
+      padding: .2rem 0;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font: inherit;
+      font-family: "Fira Code", monospace;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      cursor: pointer;
+    }
+
+    #drawingsCategoryMockup .back-link:hover { color: var(--ink); }
+
+    #drawingsCategoryMockup .detail-year {
+      color: var(--quiet);
+      font-family: "Fira Code", monospace;
+      font-size: .8rem;
+      letter-spacing: .04em;
+    }
+
+    #drawingsCategoryMockup .detail-title {
+      margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+      font-size: clamp(2.2rem, 5.2vw, 4.8rem);
+      line-height: .95;
+      font-weight: 400;
+      letter-spacing: -.07em;
+    }
+
+    #drawingsCategoryMockup .artwork-layout,
+    #drawingsCategoryMockup .artwork-layout figure { min-width: 0; margin: 0; }
+
+    #drawingsCategoryMockup .artwork-layout {
+      display: grid;
+      align-items: start;
+      gap: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    #drawingsCategoryMockup .artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--wash);
+    }
+
+    #drawingsCategoryMockup .artwork figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .75rem;
+      padding-top: .55rem;
+      font-size: .82rem;
+    }
+
+    #drawingsCategoryMockup .cats-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+    #drawingsCategoryMockup .cats-lead img { max-height: 38rem; object-fit: contain; object-position: top center; }
+    #drawingsCategoryMockup .cats-small { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(1rem, 2vw, 1.6rem); }
+    #drawingsCategoryMockup .cats-small img { max-height: 16rem; object-fit: contain; object-position: top center; }
+
+    #drawingsCategoryMockup .gay-layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+    #drawingsCategoryMockup .gay-lead img { max-height: 42rem; object-fit: contain; object-position: top center; }
+    #drawingsCategoryMockup .gay-small { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+    #drawingsCategoryMockup .gay-small img { max-height: 18rem; object-fit: contain; object-position: top left; }
+
+    #drawingsCategoryMockup .me-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr) minmax(0, .85fr); align-items: center; }
+    #drawingsCategoryMockup .me-layout img { max-height: 25rem; object-fit: contain; object-position: center; }
+
+    #drawingsCategoryMockup .single-layout { grid-template-columns: minmax(0, 1.1fr) minmax(15rem, .9fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+    #drawingsCategoryMockup .single-layout img { max-height: 42rem; object-fit: contain; object-position: top center; }
+    #drawingsCategoryMockup .single-note {
+      align-self: end;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--quiet);
+      font-family: "Fira Code", monospace;
+      font-size: .8rem;
+      letter-spacing: .03em;
+    }
+
+    @media (max-width: 700px) {
+      #drawingsCategoryMockup { padding: 1.2rem 1rem 3.5rem; }
+      #drawingsCategoryMockup .site-header { align-items: flex-start; margin-bottom: 4.5rem; font-size: .73rem; }
+      #drawingsCategoryMockup .site-nav { gap: .4rem .8rem; }
+      #drawingsCategoryMockup .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+      #drawingsCategoryMockup .card-caption { display: block; min-height: 4.5rem; }
+      #drawingsCategoryMockup .card-meta { display: block; margin-top: .35rem; }
+      #drawingsCategoryMockup .card-image-frame { height: clamp(16rem, 48vw, 22rem); }
+      #drawingsCategoryMockup .cats-layout,
+      #drawingsCategoryMockup .gay-layout { grid-template-columns: 1fr; }
+      #drawingsCategoryMockup .cats-small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #drawingsCategoryMockup .gay-small { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      #drawingsCategoryMockup .me-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #drawingsCategoryMockup .me-layout figure:nth-child(2) { grid-row: span 2; }
+      #drawingsCategoryMockup .single-layout { grid-template-columns: 1fr; }
+      #drawingsCategoryMockup .single-note { max-width: 18rem; }
+    }
+
+    @media (max-width: 420px) {
+      #drawingsCategoryMockup .site-header { display: block; }
+      #drawingsCategoryMockup .site-nav { justify-content: flex-start; margin-top: .7rem; }
+      #drawingsCategoryMockup .category-grid,
+      #drawingsCategoryMockup .cats-small,
+      #drawingsCategoryMockup .gay-small,
+      #drawingsCategoryMockup .me-layout { grid-template-columns: 1fr; }
+      #drawingsCategoryMockup .card-image-frame { height: clamp(17rem, 70vw, 22rem); }
+      #drawingsCategoryMockup .me-layout figure:nth-child(2) { grid-row: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #drawingsCategoryMockup .card-image { transition: none; }
+    }
+  </style>
+
+  <header class="site-header">
+    <a class="brand" href="#drawingsOverview" aria-label="dai home">dai</a>
+    <nav class="site-nav" aria-label="main navigation">
+      <a href="/">questions</a>
+      <a href="/project">projects</a>
+      <a href="/art_practices">could i (art)?</a>
+      <a href="/about">about</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="drawingsOverview" aria-label="drawing categories">
+      <div class="category-grid">
+        <button class="category-card" type="button" data-category="cats" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/blue(2021).jpg" alt="" loading="eager"></span>
+          <span class="card-caption"><span class="card-title">cats</span><span class="card-meta">5 works · 2021</span></span>
+        </button>
+        <button class="category-card" type="button" data-category="go-gay" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/go%20gay(2021).JPG" alt="" loading="lazy"></span>
+          <span class="card-caption"><span class="card-title">go gay</span><span class="card-meta">3 works · 2021</span></span>
+        </button>
+        <button class="category-card" type="button" data-category="me" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/me/self%20perception(2022).JPG" alt="" loading="lazy"></span>
+          <span class="card-caption"><span class="card-title">me</span><span class="card-meta">3 works · 2022—2025</span></span>
+        </button>
+        <button class="category-card" type="button" data-category="learning" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/learning%20orientalism(2021).PNG" alt="" loading="lazy"></span>
+          <span class="card-caption"><span class="card-title">learning orientalism</span><span class="card-meta">1 work · 2021</span></span>
+        </button>
+        <button class="category-card" type="button" data-category="dirtyweet" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/dritysweet(2021).png" alt="" loading="lazy"></span>
+          <span class="card-caption"><span class="card-title">dirtyweet</span><span class="card-meta">1 work · 2021</span></span>
+        </button>
+        <button class="category-card" type="button" data-category="beer" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/i%20used%20to%20drink%20beer(2020).png" alt="" loading="lazy"></span>
+          <span class="card-caption"><span class="card-title">i used to drink beer</span><span class="card-meta">1 work · 2020</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="detail-view" id="drawingsDetail" aria-live="polite" hidden>
+      <div class="detail-top">
+        <button class="back-link" type="button">← all works</button>
+        <span class="detail-year"></span>
+      </div>
+
+      <section class="category-panel" data-panel="cats" aria-labelledby="catsHeading" hidden>
+        <h2 class="detail-title" id="catsHeading">cats</h2>
+        <div class="artwork-layout cats-layout">
+          <figure class="artwork cats-lead">
+            <img src="/assets/illustration/blue(2021).jpg" alt="blue, drawing" loading="eager">
+            <figcaption><span>blue</span><span class="artwork-year">2021</span></figcaption>
+          </figure>
+          <div class="cats-small">
+            <figure class="artwork">
+              <img src="/assets/illustration/cats/Niqiu(2021).png" alt="niqiu, drawing" loading="lazy">
+              <figcaption><span>niqiu</span><span class="artwork-year">2021</span></figcaption>
+            </figure>
+            <figure class="artwork">
+              <img src="/assets/illustration/cats/blueking(2021).JPG" alt="blueking, drawing" loading="lazy">
+              <figcaption><span>blueking</span><span class="artwork-year">2021</span></figcaption>
+            </figure>
+            <figure class="artwork">
+              <img src="/assets/illustration/cats/chaos(2021).JPG" alt="chaos, drawing" loading="lazy">
+              <figcaption><span>chaos</span><span class="artwork-year">2021</span></figcaption>
+            </figure>
+            <figure class="artwork">
+              <img src="/assets/illustration/cats/socks(2021).png" alt="socks, drawing" loading="lazy">
+              <figcaption><span>socks</span><span class="artwork-year">2021</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="category-panel" data-panel="go-gay" aria-labelledby="goGayHeading" hidden>
+        <h2 class="detail-title" id="goGayHeading">go gay</h2>
+        <div class="artwork-layout gay-layout">
+          <figure class="artwork gay-lead">
+            <img src="/assets/illustration/go%20gay(2021).JPG" alt="go gay, drawing" loading="lazy">
+            <figcaption><span>go gay</span><span class="artwork-year">2021</span></figcaption>
+          </figure>
+          <div class="gay-small">
+            <figure class="artwork">
+              <img src="/assets/illustration/go%20gay(iia).JPG" alt="go gay, second drawing" loading="lazy">
+              <figcaption><span>go gay / iia</span><span class="artwork-year">2021</span></figcaption>
+            </figure>
+            <figure class="artwork">
+              <img src="/assets/illustration/go%20gay(iib).JPG" alt="go gay, third drawing" loading="lazy">
+              <figcaption><span>go gay / iib</span><span class="artwork-year">2021</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="category-panel" data-panel="me" aria-labelledby="meHeading" hidden>
+        <h2 class="detail-title" id="meHeading">me</h2>
+        <div class="artwork-layout me-layout">
+          <figure class="artwork">
+            <img src="/assets/illustration/me/self(2022).jpg" alt="self, drawing" loading="lazy">
+            <figcaption><span>self</span><span class="artwork-year">2022</span></figcaption>
+          </figure>
+          <figure class="artwork">
+            <img src="/assets/illustration/me/self%20perception(2022).JPG" alt="self perception, drawing" loading="lazy">
+            <figcaption><span>self perception</span><span class="artwork-year">2022</span></figcaption>
+          </figure>
+          <figure class="artwork">
+            <img src="/assets/illustration/me/shirking(2025).JPG" alt="shirking, drawing" loading="lazy">
+            <figcaption><span>shirking</span><span class="artwork-year">2025</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="category-panel" data-panel="learning" aria-labelledby="learningHeading" hidden>
+        <h2 class="detail-title" id="learningHeading">learning orientalism</h2>
+        <div class="artwork-layout single-layout">
+          <figure class="artwork">
+            <img src="/assets/illustration/learning%20orientalism(2021).PNG" alt="learning orientalism, drawing" loading="lazy">
+            <figcaption><span>learning orientalism</span><span class="artwork-year">2021</span></figcaption>
+          </figure>
+          <div class="single-note">one work · 2021</div>
+        </div>
+      </section>
+
+      <section class="category-panel" data-panel="dirtyweet" aria-labelledby="dirtyweetHeading" hidden>
+        <h2 class="detail-title" id="dirtyweetHeading">dirtyweet</h2>
+        <div class="artwork-layout single-layout">
+          <figure class="artwork">
+            <img src="/assets/illustration/dritysweet(2021).png" alt="dirtyweet, drawing" loading="lazy">
+            <figcaption><span>dirtyweet</span><span class="artwork-year">2021</span></figcaption>
+          </figure>
+          <div class="single-note">one work · 2021</div>
+        </div>
+      </section>
+
+      <section class="category-panel" data-panel="beer" aria-labelledby="beerHeading" hidden>
+        <h2 class="detail-title" id="beerHeading">i used to drink beer</h2>
+        <div class="artwork-layout single-layout">
+          <figure class="artwork">
+            <img src="/assets/illustration/i%20used%20to%20drink%20beer(2020).png" alt="i used to drink beer, drawing" loading="lazy">
+            <figcaption><span>i used to drink beer</span><span class="artwork-year">2020</span></figcaption>
+          </figure>
+          <div class="single-note">one work · 2020</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.getElementById("drawingsCategoryMockup");
+      if (!root) return;
+      const overview = root.querySelector("#drawingsOverview");
+      const detail = root.querySelector("#drawingsDetail");
+      const back = root.querySelector(".back-link");
+      const year = root.querySelector(".detail-year");
+      const cards = [...root.querySelectorAll(".category-card")];
+      const panels = [...root.querySelectorAll(".category-panel")];
+      let selectedCard = null;
+      const years = {
+        cats: "2021",
+        "go-gay": "2021",
+        me: "2022 — 2025",
+        learning: "2021",
+        dirtyweet: "2021",
+        beer: "2020"
+      };
+
+      function openCategory(name, card) {
+        selectedCard = card;
+        overview.hidden = true;
+        detail.hidden = false;
+        year.textContent = years[name] || "";
+        panels.forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
+        cards.forEach(item => item.setAttribute("aria-expanded", item === card ? "true" : "false"));
+        back.focus();
+      }
+
+      function closeCategory() {
+        detail.hidden = true;
+        overview.hidden = false;
+        cards.forEach(item => item.setAttribute("aria-expanded", "false"));
+        if (selectedCard) selectedCard.focus();
+      }
+
+      cards.forEach(card => {
+        card.addEventListener("click", () => openCategory(card.dataset.category, card));
+      });
+      back.addEventListener("click", closeCategory);
+    })();
+  </script>
+</div>
+</body>
+</html>
