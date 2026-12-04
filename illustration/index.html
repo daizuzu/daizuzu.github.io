@@ -160,7 +160,22 @@
       white-space: nowrap;
     }
 
-    #drawingsCategoryMockup .detail-view { min-height: 60vh; }
+    #drawingsCategoryMockup .detail-view {
+      box-sizing: border-box;
+      width: min(82vw, 1080px);
+      max-width: calc(100vw - 2rem);
+      max-height: 90vh;
+      margin: auto;
+      padding: clamp(1.1rem, 3vw, 2.5rem);
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: auto;
+    }
+    #drawingsCategoryMockup .detail-view::backdrop {
+      background: rgba(36, 36, 34, .62);
+      backdrop-filter: blur(3px);
+    }
 
     #drawingsCategoryMockup .detail-top {
       display: flex;
@@ -265,6 +280,12 @@
       #drawingsCategoryMockup .gay-small { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
       #drawingsCategoryMockup .me-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #drawingsCategoryMockup .me-layout figure:nth-child(2) { grid-row: span 2; }
+      #drawingsCategoryMockup .detail-view {
+        width: min(92vw, 680px);
+        max-width: calc(100vw - 2rem);
+        max-height: 90vh;
+        padding: 1.1rem .9rem 1.6rem;
+      }
       #drawingsCategoryMockup .single-layout { grid-template-columns: 1fr; }
       #drawingsCategoryMockup .single-note { max-width: 18rem; }
     }
@@ -325,7 +346,7 @@
       </div>
     </section>
 
-    <section class="detail-view" id="drawingsDetail" aria-live="polite" hidden>
+    <dialog class="detail-view" id="drawingsDetail" aria-label="drawing details" aria-live="polite">
       <div class="detail-top">
         <button class="back-link" type="button">← all works</button>
         <span class="detail-year"></span>
@@ -429,7 +450,7 @@
           <div class="single-note">one work · 2020</div>
         </div>
       </section>
-    </section>
+    </dialog>
   </main>
 
   <script>
@@ -454,20 +475,24 @@
 
       function openCategory(name, card) {
         selectedCard = card;
-        overview.hidden = true;
-        detail.hidden = false;
         year.textContent = years[name] || "";
         panels.forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
         cards.forEach(item => item.setAttribute("aria-expanded", item === card ? "true" : "false"));
+        detail.showModal();
         back.focus();
       }
 
       function closeCategory() {
-        detail.hidden = true;
-        overview.hidden = false;
+        if (detail.open) detail.close();
+      }
+
+      detail.addEventListener("close", () => {
         cards.forEach(item => item.setAttribute("aria-expanded", "false"));
         if (selectedCard) selectedCard.focus();
-      }
+      });
+      detail.addEventListener("click", event => {
+        if (event.target === detail) closeCategory();
+      });
 
       cards.forEach(card => {
         card.addEventListener("click", () => openCategory(card.dataset.category, card));
