@@ -81,10 +81,11 @@
 
     #drawingsCategoryMockup .category-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 495px);
+      justify-content: center;
       grid-auto-rows: 1fr;
       align-items: stretch;
-      gap: clamp(2rem, 4.5vw, 4rem) clamp(1rem, 2.6vw, 2.25rem);
+      gap: clamp(2rem, 4.5vw, 4rem);
     }
 
     #drawingsCategoryMockup .category-card {
@@ -112,8 +113,8 @@
     #drawingsCategoryMockup .card-image-frame {
       position: relative;
       display: block;
-      width: 100%;
-      height: clamp(18rem, 30vw, 31rem);
+      width: min(495px, 100%);
+      height: 595px;
       aspect-ratio: auto;
       overflow: hidden;
       background: var(--wash);
@@ -304,10 +305,10 @@
       #drawingsCategoryMockup { padding: 1.2rem 1rem 1rem; }
       #drawingsCategoryMockup .site-header { align-items: flex-start; margin-bottom: 2rem; font-size: .73rem; }
       #drawingsCategoryMockup .site-nav { gap: .4rem .8rem; }
-      #drawingsCategoryMockup .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+      #drawingsCategoryMockup .category-grid { grid-template-columns: minmax(0, 495px); justify-content: center; gap: 2rem; }
       #drawingsCategoryMockup .card-caption { display: block; min-height: 4.5rem; }
       #drawingsCategoryMockup .card-meta { display: block; margin-top: .35rem; }
-      #drawingsCategoryMockup .card-image-frame { height: clamp(16rem, 48vw, 22rem); }
+      #drawingsCategoryMockup .card-image-frame { height: 595px; }
       #drawingsCategoryMockup .cats-layout,
       #drawingsCategoryMockup .gay-layout { grid-template-columns: 1fr; }
       #drawingsCategoryMockup .cats-small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -331,7 +332,7 @@
       #drawingsCategoryMockup .cats-small,
       #drawingsCategoryMockup .gay-small,
       #drawingsCategoryMockup .me-layout { grid-template-columns: 1fr; }
-      #drawingsCategoryMockup .card-image-frame { height: clamp(17rem, 70vw, 22rem); }
+      #drawingsCategoryMockup .card-image-frame { height: 595px; }
       #drawingsCategoryMockup .me-layout figure:nth-child(2) { grid-row: auto; }
     }
 
