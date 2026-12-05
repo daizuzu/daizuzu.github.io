@@ -5,7 +5,7 @@ Edit the text under each heading. Keep the headings as they are. The page reads 
 A hand-built wall at Bosco Colto, made from materials gathered from the place.
 
 ## eyebrow
-social design / bosco colto / santo pietro / 2024–25
+social design / bosco colto / borgo di santo pietro / caltagirone, sicily / 2024–25
 
 ## page_title
 dry - wall
@@ -17,7 +17,7 @@ people used to build wall by bare hands.
 I worked on dry - wall, trying to continue an old way of building by hand.
 
 ## intro_2
-all the materials are sourced from the place - San Pietro forest, Caltagirone, Sicily. We shaped each brick by hand and fitted them together. Thanks to all the knowledge transferred and interpreted by Antonio, Beatrice from the 'Institute for Spatial Thinking', Zurich, and Carmelo Longhitano, a local Sicilian permaculture practitioner.
+all the materials are sourced from the place — Bosco di Santo Pietro, near Caltagirone, Sicily. We shaped each brick by hand and fitted them together. Thanks to all the knowledge transferred and interpreted by Antonio, Beatrice from the 'Institute for Spatial Thinking', Zurich, and Carmelo Longhitano, a local Sicilian permaculture practitioner.
 
 ## collaborators
 shaped by many hands
