@@ -17,16 +17,16 @@ people used to build wall by bare hands.
 I worked on dry - wall, trying to continue an old way of building by hand.
 
 ## intro_2
-all the materials are sourced from the place — Bosco di Santo Pietro, near Caltagirone, Sicily. We shaped each brick by hand and fitted them together. Thanks to all the knowledge transferred and interpreted by Antonio, Beatrice from the 'Institute for Spatial Thinking', Zurich, and Carmelo Longhitano, a local Sicilian permaculture practitioner.
+all the materials are sourced from the place — Bosco di Santo Pietro, near Caltagirone, Sicily. we shaped each brick by hand and fitted them together. thanks to all the knowledge transferred and interpreted by Antonio, Beatrice from the 'Institute for Spatial Thinking', Zurich, and Carmelo Longhitano, a local Sicilian permaculture practitioner.
 
 ## collaborators
-shaped by many hands
+Santo Pietro, near Caltagirone, Sicily 2024
 
 ## caption_1
-the wall takes shape
+the wall when we finished
 
 ## alt_1
-This hand-built wall serves as the entrance to the garden, gathering and welcoming not only people, but wild little animals.
+this hand-built wall serves as the entrance to the garden, gathering and welcoming not only people, but wild little animals.
 
 ## section_1_index
 02 / making
@@ -38,13 +38,13 @@ the local earth, dry grass, and stones
 Each brick is made and dried under the intense heat of summer; plants were drying out that year, challenging local farming. However, a long-awaited, sudden thunderstorm hit us. We were in the rain to protect all the bricks.
 
 ## section_1_text_2
-The wall came slowly: a careful fit, a small adjustment, filled with other breathable materials: pine cones, reed poles...
+the wall came slowly: a careful fit, a small adjustment, filled with other breathable materials: pine cones, reed poles...
 
 ## caption_2
-the wall, piece by piece
+the wall and each piece
 
 ## alt_2
-A low wall assembled with a clearer shape
+a low wall assembled with a clearer shape
 
 ## section_2_index
 03 / becoming
@@ -68,7 +68,7 @@ preparing materials outdoors for the wall-making work.
 the wall in a draft
 
 ## alt_4
-A drawing of the wall and a local little friend - a weasel.
+a drawing of the wall and a local little friend - a weasel.
 
 ## caption_5
 materials
@@ -80,10 +80,10 @@ Illustration of materials and plants sourced.
 I hid a small snail shell inside the wall.
 
 ## closing_2
-Maybe someone will find it one day.
+maybe someone will find it one day.
 
 ## closing_3
-It is a living edge, made again with time.
+it is a living edge, made again with time.
 
 ## source_heading
 wall notes & sources
