@@ -25,3 +25,15 @@
   .fashion-gallery{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px}
   .fashion-image--forms{margin-top:18%}
 }
+
+/* Phone reading: keep text clear and let the images breathe. */
+@media(max-width:640px){
+  .fashion-screen{padding-top:1rem}
+  .fashion-spread{grid-template-columns:1fr;gap:1.5rem}
+  .fashion-copy{max-width:100%}
+  .fashion-copy .poem{font-size:1rem;line-height:1.75}
+  .fashion-gallery{grid-template-columns:1fr;gap:1rem}
+  .fashion-image--forms{margin-top:0}
+  .home-kicker,.chapter-label,.project-question{font-size:1rem;line-height:1.5}
+  .chapter-actions a,.project-question a{min-height:44px}
+}
