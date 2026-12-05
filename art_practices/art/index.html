@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fdfdfd" />
+  <meta name="description" content="Assemblea: a wall that keeps becoming, made with many hands in the shared garden at Bosco Colto, Santo Pietro." />
+  <title>assemblea — dai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light; --ink:#272727; --soft:#737876; --line:#d5d7d4; --paper:#fff; --page:#f0f0f0; }
+    * { box-sizing:border-box; }
+    html { background:var(--page); }
+    body { margin:0; color:var(--ink); font-family:"Space Grotesk",Arial,sans-serif; }
+    .outer-wrapper { width:100%; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px; background:var(--page); }
+    .container { width:100%; max-width:960px; height:90vh; min-height:560px; display:flex; flex-direction:column; overflow:hidden; border-radius:12px; background:var(--paper); box-shadow:0 0 10px #0000001a; }
+    .site-header { flex:none; padding:0 20px; }
+    .site-nav { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px; border:1px solid #ccc; border-top:0; border-radius:0 0 6px 6px; font:18px "Fira Code",monospace; }
+    .site-nav a { flex:1 1 0; padding:10px 4px; color:#333; text-align:center; text-decoration:none; white-space:nowrap; }
+    .site-nav a:hover, .site-nav a:focus-visible { color:#000; text-decoration:underline; text-underline-offset:4px; }
+    .content { flex:1 1 auto; min-height:0; overflow:auto; padding:clamp(18px,3vw,30px); }
+    .back-link { display:inline-block; margin:0 0 clamp(2rem,5vw,3.8rem); padding:3px 0; border-bottom:1px solid #8a8e8c; color:#5f6462; font:14px "Fira Code",monospace; letter-spacing:.025em; text-decoration:none; }
+    .back-link:hover, .back-link:focus-visible { color:var(--ink); border-color:var(--ink); }
+    .intro-grid { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:start; gap:clamp(1.5rem,4vw,3.5rem); }
+    .eyebrow, .figure-note, .section-index, .source-label { font:11px "Fira Code",monospace; letter-spacing:.07em; color:#828784; }
+    .eyebrow { margin:0 0 1rem; }
+    h1 { margin:0; font-size:clamp(2.2rem,5.2vw,4.3rem); line-height:.98; font-weight:400; letter-spacing:-.065em; }
+    .subtitle { margin:1rem 0 2rem; color:#666c69; font-size:clamp(1rem,1.65vw,1.25rem); line-height:1.35; }
+    .intro-copy { max-width:30rem; color:#656b68; font-size:clamp(.94rem,1.15vw,1.05rem); line-height:1.65; }
+    .intro-copy p { margin:0 0 1rem; }
+    .collaborators { margin-top:1.8rem; padding-top:.9rem; border-top:1px solid var(--line); color:#777d79; font:11px "Fira Code",monospace; line-height:1.7; letter-spacing:.025em; }
+    figure { margin:0; }
+    .photo img { display:block; width:100%; height:auto; }
+    .figure-note { display:flex; justify-content:space-between; gap:1rem; margin:.6rem 0 0; line-height:1.45; }
+    .figure-note span:last-child { white-space:nowrap; }
+    .lead-photo { padding-top:.25rem; }
+    .story-section { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center; gap:clamp(1.5rem,5vw,4rem); margin:clamp(4rem,8vw,7.5rem) 0; }
+    .story-section--reverse { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+    .story-section--reverse .story-copy { order:2; }
+    .story-section--reverse .photo { order:1; }
+    .story-copy { max-width:27rem; color:#656b68; font-size:clamp(.95rem,1.2vw,1.08rem); line-height:1.7; }
+    .story-copy p { margin:0 0 1rem; }
+    .section-index { margin:0 0 .75rem !important; }
+    h2 { margin:0 0 1.1rem; color:var(--ink); font-size:clamp(1.35rem,2.4vw,2rem); line-height:1.12; font-weight:400; letter-spacing:-.035em; }
+    .detail-photo { width:min(100%,29rem); margin:0 auto; }
+    .process-photo { width:min(100%,25rem); margin:0 auto; }
+    .drawings { display:grid; grid-template-columns:1.08fr .92fr; align-items:start; gap:clamp(1rem,3vw,2.5rem); margin:clamp(3.5rem,7vw,6rem) 0 2.5rem; }
+    .drawings .photo:nth-child(2) { margin-top:clamp(2rem,6vw,5rem); }
+    .closing-line { max-width:45rem; margin:clamp(3rem,7vw,6rem) auto; color:#555b58; font-size:clamp(1.25rem,2.5vw,2rem); line-height:1.35; letter-spacing:-.025em; text-align:center; }
+    .sources { padding:1.25rem 0 1rem; border-top:1px solid var(--line); }
+    .source-label { margin:0 0 .75rem; }
+    .source-list { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; margin:0; padding:0; list-style:none; color:#777d79; font:11px "Fira Code",monospace; line-height:1.7; }
+    .source-list a { color:inherit; text-decoration:underline; text-decoration-color:#c1c5c2; text-underline-offset:3px; }
+    .source-list a:hover, .source-list a:focus-visible { color:var(--ink); text-decoration-color:var(--ink); }
+    @media (max-width:700px) {
+      .outer-wrapper { min-height:100vh; padding:10px; align-items:stretch; }
+      .container { height:auto; min-height:calc(100vh - 20px); max-height:none; border-radius:9px; }
+      .site-header { padding:0 10px; }
+      .site-nav { gap:2px; padding:7px 4px; font-size:clamp(10px,2.8vw,14px); }
+      .site-nav a { padding:8px 2px; }
+      .content { padding:18px 16px 24px; }
+      .back-link { margin-bottom:2.4rem; }
+      .intro-grid, .story-section, .story-section--reverse { grid-template-columns:1fr; gap:1.5rem; }
+      .story-section--reverse .story-copy, .story-section--reverse .photo { order:initial; }
+      .lead-photo { max-width:38rem; }
+      .story-section { margin:3.75rem 0; }
+      .detail-photo, .process-photo { width:100%; max-width:36rem; }
+      .drawings { gap:1rem; margin:3.5rem 0 2rem; }
+      .drawings .photo:nth-child(2) { margin-top:2rem; }
+    }
+    @media (max-width:420px) {
+      .drawings { grid-template-columns:1fr; }
+      .drawings .photo:nth-child(2) { width:82%; margin:1.5rem 0 0 auto; }
+      .figure-note { font-size:10px; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="outer-wrapper">
+    <div class="container">
+      <header class="site-header">
+        <nav class="site-nav" aria-label="main navigation">
+          <a href="/">questions</a>
+          <a href="/project">projects</a>
+          <a href="/art_practices">could i (art)?</a>
+          <a href="/about">about</a>
+        </nav>
+      </header>
+      <main class="content">
+        <a class="back-link" href="/art_practices">← could i (art)?</a>
+
+        <section class="intro-grid" aria-labelledby="project-title">
+          <div>
+            <p class="eyebrow">social design / bosco colto / santo pietro / 2024–25</p>
+            <h1 id="project-title">assemblea</h1>
+            <p class="subtitle">a wall that keeps becoming</p>
+            <div class="intro-copy">
+              <p>Santo Pietro is a small village among the woods, south of Caltagirone. Bosco Colto brings people together to care for this place through culture, land, and shared work.<sup><a href="#source-bosco" aria-label="Bosco Colto project source">1</a></sup></p>
+              <p>I joined Antonio Scarponi, Beatrice Fontana, and many others to work on a wall for GiadA, the shared garden. We gathered earth and other materials from the place, shaped each piece by hand, then set them one by one.</p>
+            </div>
+            <p class="collaborators">a shared work / made by many hands</p>
+          </div>
+          <figure class="photo lead-photo">
+            <img src="/assets/art_practices/drywall(2024)/d07c4c21-4427-413f-8a69-b21aef69ef69.JPG" alt="The earth-block wall in the garden, with people gathered behind it under the trees." fetchpriority="high" />
+            <figcaption class="figure-note"><span>the wall enters the garden</span><span>01 / 05</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="story-section" aria-label="The wall is made by hand">
+          <div class="story-copy">
+            <p class="section-index">02 / making</p>
+            <h2>each piece, by hand</h2>
+            <p>The wall began as earth and other matter. We shaped the blocks, found their place, and set them together.</p>
+            <p>The 2024 workshop mixed dry-wall practice with earth, rice, straw, and mycorrhizae. The material came from the work itself; the shape came from our hands.<sup><a href="#source-campus" aria-label="Bosco Colto Campus source">2</a></sup></p>
+          </div>
+          <figure class="photo detail-photo">
+            <img src="/assets/art_practices/drywall(2024)/IMG_9007.jpg" alt="A low wall assembled from hand-shaped earth blocks." loading="lazy" />
+            <figcaption class="figure-note"><span>pieces become a wall</span><span>02 / 05</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="story-section story-section--reverse" aria-label="People working together">
+          <div class="story-copy">
+            <p class="section-index">03 / together</p>
+            <h2>a place to meet</h2>
+            <p>This wall does not only mark a boundary. It can hold a bench, a table, a pause. It leaves space for new uses, and for lives that are not ours alone.</p>
+            <p>Each year, someone can add a piece, repair an edge, or make room for something new. The garden changes. The wall changes with it.<sup><a href="#source-article" aria-label="Ri-vista article source">3</a></sup></p>
+          </div>
+          <figure class="photo process-photo">
+            <img src="/assets/art_practices/drywall(2024)/f9adb6d3-542e-40bc-9b27-3f1b52c0b6be.JPG" alt="People working together around a table outdoors." loading="lazy" />
+            <figcaption class="figure-note"><span>work takes many hands</span><span>03 / 05</span></figcaption>
+          </figure>
+        </section>
+
+        <div class="drawings" aria-label="Wall and material studies">
+          <figure class="photo">
+            <img src="/assets/art_practices/drywall(2024)/filling%20and%20wall%202.jpg" alt="A drawing of the wall as an edge beside a seated figure and a dog." loading="lazy" />
+            <figcaption class="figure-note"><span>an edge, left open</span><span>04 / 05</span></figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="/assets/art_practices/drywall(2024)/filling%20materials2%202.jpg" alt="Small studies of materials and plants from the garden." loading="lazy" />
+            <figcaption class="figure-note"><span>what the place gives</span><span>05 / 05</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="closing-line">The wall is not finished.<br />It is a living edge, made again with time.</p>
+
+        <footer class="sources" aria-label="sources and further reading">
+          <p class="source-label">notes &amp; sources</p>
+          <ol class="source-list">
+            <li id="source-bosco"><a href="https://www.boscocolto.org/about/" target="_blank" rel="noopener noreferrer">Bosco Colto / about the initiative ↗</a></li>
+            <li id="source-campus"><a href="https://www.boscocolto.org/campus24/" target="_blank" rel="noopener noreferrer">Bosco Colto Campus 2024 / Assemblea ↗</a></li>
+            <li id="source-article"><a href="https://oaj.fupress.net/index.php/ri-vista/article/download/17001/14041" target="_blank" rel="noopener noreferrer">Calvagna et al., Ri-vista 2025 / GiadA and the open garden ↗</a></li>
+            <li><a href="https://www.instagram.com/reels/DJw1HUCo09p/" target="_blank" rel="noopener noreferrer">field note / 2025 ↗</a></li>
+          </ol>
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
