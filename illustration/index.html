@@ -26,6 +26,14 @@
     }
 
   </style>
+<style id="sketches-layout">
+    #drawingsCategoryMockup .sketches-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+    #drawingsCategoryMockup .sketches-layout img { max-height: 38rem; object-fit: contain; object-position: center top; }
+    @media (max-width: 700px) {
+      #drawingsCategoryMockup .sketches-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      #drawingsCategoryMockup .sketches-layout img { max-height: none; }
+    }
+  </style>
 </head>
 <body>
 <div id="drawingsCategoryMockup">
@@ -470,6 +478,10 @@
           <span class="card-image-frame"><img class="card-image" src="/assets/illustration/i%20used%20to%20drink%20beer(2020).png" alt="" loading="lazy"></span>
           <span class="card-caption"><span class="card-title">i used to drink beer</span><span class="card-meta">1 work · 2020</span></span>
         </button>
+        <button class="category-card" type="button" data-category="sketches" aria-controls="drawingsDetail" aria-expanded="false">
+          <span class="card-image-frame"><img class="card-image" src="/assets/illustration/sketches-1.jpg" alt="" loading="lazy"></span>
+          <span class="card-caption"><span class="card-title">sketches</span><span class="card-meta">4 studies</span></span>
+        </button>
       </div>
     </section>
 
@@ -577,6 +589,27 @@
           <div class="single-note">one work · 2020</div>
         </div>
       </section>
+      <section class="category-panel" data-panel="sketches" aria-labelledby="sketchesHeading" hidden>
+        <h2 class="detail-title" id="sketchesHeading">sketches</h2>
+        <div class="artwork-layout sketches-layout">
+          <figure class="artwork">
+            <img src="/assets/illustration/sketches-1.jpg" alt="cat sketch study 1" loading="lazy">
+            <figcaption><span>study 01</span></figcaption>
+          </figure>
+          <figure class="artwork">
+            <img src="/assets/illustration/sketches-2.jpg" alt="cat sketch study 2" loading="lazy">
+            <figcaption><span>study 02</span></figcaption>
+          </figure>
+          <figure class="artwork">
+            <img src="/assets/illustration/sketches-3.jpg" alt="cat sketch study 3" loading="lazy">
+            <figcaption><span>study 03</span></figcaption>
+          </figure>
+          <figure class="artwork">
+            <img src="/assets/illustration/sketches-4.jpg" alt="cat sketch study 4" loading="lazy">
+            <figcaption><span>study 04</span></figcaption>
+          </figure>
+        </div>
+      </section>
     </dialog>
   </main>
 
@@ -668,7 +701,8 @@
         me: "2022 — 2025",
         learning: "2021",
         dirtyweet: "2021",
-        beer: "2020"
+        beer: "2020",
+        sketches: ""
       };
 
       function openCategory(name, card) {
