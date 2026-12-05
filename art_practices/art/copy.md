@@ -2,22 +2,23 @@
 Edit the text under each heading. Keep the headings as they are. The page reads this file.
 
 ## page_description
-Assemblea: a dry-stone wall I helped build by hand at Bosco Colto.
+A hand-built wall at Bosco Colto, made from materials gathered from the place.
 
 ## eyebrow
 social design / bosco colto / santo pietro / 2024–25
 
 ## page_title
-assemblea
+dry - wall
 
 ## subtitle
 people used to build wall by bare hands.
 
 ## intro_1
-I worked on Assemblea, tried to replicate this old technique to build drywall by hand.
+I worked on dry - wall, trying to continue an old way of building by hand.
 
 ## intro_2
 all the materials are sourced from the place - San Pietro forest, Caltagirone, Sicily. We shaped each brick by hand and fitted them together. Thanks to all the knowledge transferred and interpreted by Antonio, Beatrice from the 'Institute for Spatial Thinking', Zurich, and Carmelo Longhitano, a local Sicilian permaculture practitioner.
+
 ## collaborators
 shaped by many hands
 
@@ -38,6 +39,7 @@ Each brick is made and dried under the intense heat of summer; plants were dryin
 
 ## section_1_text_2
 The wall came slowly: a careful fit, a small adjustment, filled with other breathable materials: pine cones, reed poles...
+
 ## caption_2
 the wall, piece by piece
 
@@ -48,7 +50,7 @@ A low wall assembled with a clearer shape
 03 / becoming
 
 ## section_2_title
-a wall will be growing continuously
+a wall will be growing, continuously
 
 ## section_2_text_1
 Each year, the wall takes on a new shape through a new gathering of people and nature itself. Its form holds the memory of those hands and how nature shapes it with its own ideas.
@@ -75,8 +77,10 @@ materials
 Illustration of materials and plants sourced.
 
 ## closing_1
-The wall is also made of many small collections, as I hid a beautiful snail shell inside -  someday it might be found?
+I hid a small snail shell inside the wall. Maybe someone will find it one day.
 
+## closing_2
+It is a living edge, made again with time.
 
 ## source_heading
 wall notes & sources
