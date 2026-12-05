@@ -77,9 +77,12 @@ materials
 Illustration of materials and plants sourced.
 
 ## closing_1
-I hid a small snail shell inside the wall. Maybe someone will find it one day.
+I hid a small snail shell inside the wall.
 
 ## closing_2
+Maybe someone will find it one day.
+
+## closing_3
 It is a living edge, made again with time.
 
 ## source_heading
