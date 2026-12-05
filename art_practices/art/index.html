@@ -79,6 +79,15 @@
       .figure-note { font-size:10px; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  
+@media (max-width:700px) {
+  .site-header { align-items:flex-start; gap:8px; flex-wrap:wrap; }
+  .site-nav { flex-wrap:wrap; gap:4px 8px; padding:7px 0; font-size:clamp(12px,3.2vw,14px); }
+  .site-nav a { min-height:44px; padding:10px 4px; }
+  .figure-note { font-size:12px; line-height:1.5; }
+  .story-section { margin-top:2rem; }
+}
+
   </style>
 </head>
 <body>
