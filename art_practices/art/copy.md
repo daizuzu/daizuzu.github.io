@@ -2,7 +2,7 @@
 Edit the text under each heading. Keep the headings as they are. The page reads this file.
 
 ## page_description
-Assemblea, the dry-stone wall made with many hands at Bosco Colto in Santo Pietro.
+Assemblea: a dry-stone wall I helped build by hand at Bosco Colto.
 
 ## eyebrow
 social design / bosco colto / santo pietro / 2024–25
@@ -14,49 +14,49 @@ assemblea
 a wall that keeps becoming
 
 ## intro_1
-Santo Pietro is a small village in the woods, south of Caltagirone. Bosco Colto brings people together to care for this place through culture, land, and shared work.
+I worked on Assemblea, a dry-stone wall built by hand at Bosco Colto.
 
 ## intro_2
-GiadA means Giardino dell’Amicizia Sociale (Garden of Social Friendship). Assemblea is the dry-stone wall made for this shared garden. In 2025, I joined its continuing work with Antonio Scarponi, Beatrice Fontana, and other participants.
+We gathered materials from the place, shaped each piece by hand, and fitted the pieces together. I worked alongside Antonio Scarponi, Beatrice Fontana, and other participants. The garden is its setting; the wall is the work.
 
 ## collaborators
-a shared work / made by many hands
+built together / shaped by many hands
 
 ## caption_1
-the wall enters the garden
+the wall takes shape
 
 ## alt_1
-The earth-block wall in the garden, with people gathered behind it under the trees.
+A hand-built wall in the garden, with people gathered behind it under the trees.
 
 ## section_1_index
 02 / making
 
 ## section_1_title
-each piece, by hand
+one piece at a time
 
 ## section_1_text_1
-We gathered earth and other materials from the place. We shaped each piece by hand, then set them beside one another.
+Each piece began with material from the land. We shaped it by hand, then found its place beside the next.
 
 ## section_1_text_2
-At the 2024 campus, dry-wall practice met earth, rice, straw, and mycorrhizae.
+The wall came slowly: a careful fit, a small adjustment, another piece. Many hands gave it form.
 
 ## caption_2
 the wall, piece by piece
 
 ## alt_2
-A low wall assembled from hand-shaped earth blocks.
+A low wall assembled from hand-shaped pieces.
 
 ## section_2_index
-03 / together
+03 / becoming
 
 ## section_2_title
-a place to meet
+a wall still growing
 
 ## section_2_text_1
-The wall marks an edge, but leaves openings. It can hold a bench, a table, a pause, and make room for other lives.
+The wall took shape through gathering, shaping, and placing. Its form holds the memory of those hands.
 
 ## section_2_text_2
-Each year, hands can return to add, repair, and change it. The wall is not a finished object. It grows with the garden.
+People can return to add, repair, and change it. The wall grows with time.
 
 ## caption_3
 hands at work
@@ -77,37 +77,37 @@ what the place gives
 Small studies of materials and plants from the garden.
 
 ## closing_1
-The wall is not finished.
+The wall is made of many small acts.
 
 ## closing_2
-It is a living edge, made again with time.
+It changes as people return.
 
 ## source_heading
-project notes & sources
+wall notes & sources
 
 ## source_1_label
-Bosco Colto / about the initiative ↗
+Bosco Colto / Assemblea dry wall ↗
 
 ## source_1_url
-https://www.boscocolto.org/about/
-
-## source_2_label
-Bosco Colto / Assemblea dry wall, 2024 ↗
-
-## source_2_url
 https://www.boscocolto.org/campus24/
 
+## source_2_label
+Makramè / Campus 2024 — Re-Assemblage ↗
+
+## source_2_url
+https://makrame.org/2025/11/26/campus-2024-re-assemblage/
+
 ## source_3_label
-Giardino dell’Amicizia sociale per Comitato GiadA. Studio Albori Milano + Antonio Scarponi Zurigo. Bosco Colto Campus 2024 ↗
+garden context / Giardino dell’Amicizia Sociale credit ↗
 
 ## source_3_url
 https://oaj.fupress.net/index.php/ri-vista/article/download/17001/14041
 
 ## source_4_label
-Makramè / Campus 2024 — Re-Assemblage ↗
+Bosco Colto / about the initiative ↗
 
 ## source_4_url
-https://makrame.org/2025/11/26/campus-2024-re-assemblage/
+https://www.boscocolto.org/about/
 
 ## source_5_label
 field note / 2025 ↗
