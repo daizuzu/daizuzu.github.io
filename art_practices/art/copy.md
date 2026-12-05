@@ -11,76 +11,72 @@ social design / bosco colto / santo pietro / 2024–25
 assemblea
 
 ## subtitle
-a wall that keeps becoming
+people used to build wall by bare hands.
 
 ## intro_1
-I worked on Assemblea, a dry-stone wall built by hand at Bosco Colto.
+I worked on Assemblea, tried to replicate this old technique to build drywall by hand.
 
 ## intro_2
-We gathered materials from the place, shaped each piece by hand, and fitted the pieces together. I worked alongside Antonio Scarponi, Beatrice Fontana, and other participants. The garden is its setting; the wall is the work.
-
+all the materials are sourced from the place - San Pietro forest, Caltagirone, Sicily. We shaped each brick by hand and fitted them together. Thanks to all the knowledge transferred and interpreted by Antonio, Beatrice from the 'Institute for Spatial Thinking', Zurich, and Carmelo Longhitano, a local Sicilian permaculture practitioner.
 ## collaborators
-built together / shaped by many hands
+shaped by many hands
 
 ## caption_1
 the wall takes shape
 
 ## alt_1
-A hand-built wall in the garden, with people gathered behind it under the trees.
+This hand-built wall serves as the entrance to the garden, gathering and welcoming not only people, but wild little animals.
 
 ## section_1_index
 02 / making
 
 ## section_1_title
-one piece at a time
+the local earth, dry grass, and stones
 
 ## section_1_text_1
-Each piece began with material from the land. We shaped it by hand, then found its place beside the next.
+Each brick is made and dried under the intense heat of summer; plants were drying out that year, challenging local farming. However, a long-awaited, sudden thunderstorm hit us. We were in the rain to protect all the bricks.
 
 ## section_1_text_2
-The wall came slowly: a careful fit, a small adjustment, another piece. Many hands gave it form.
-
+The wall came slowly: a careful fit, a small adjustment, filled with other breathable materials: pine cones, reed poles...
 ## caption_2
 the wall, piece by piece
 
 ## alt_2
-A low wall assembled from hand-shaped pieces.
+A low wall assembled with a clearer shape
 
 ## section_2_index
 03 / becoming
 
 ## section_2_title
-a wall still growing
+a wall will be growing continuously
 
 ## section_2_text_1
-The wall took shape through gathering, shaping, and placing. Its form holds the memory of those hands.
+Each year, the wall takes on a new shape through a new gathering of people and nature itself. Its form holds the memory of those hands and how nature shapes it with its own ideas.
 
 ## section_2_text_2
-People can return to add, repair, and change it. The wall grows with time.
+very happy to see the wall grow with time.
 
 ## caption_3
-hands at work
+some moments of work
 
 ## alt_3
-People preparing materials outdoors for the wall-making work.
+preparing materials outdoors for the wall-making work.
 
 ## caption_4
-an edge, left open
+the wall in a draft
 
 ## alt_4
-A drawing of the wall as an edge beside a seated figure and a dog.
+A drawing of the wall and a local little friend - a weasel.
 
 ## caption_5
-what the place gives
+materials
 
 ## alt_5
-Small studies of materials and plants from the garden.
+Illustration of materials and plants sourced.
 
 ## closing_1
-The wall is made of many small acts.
+The wall is also made of many small collections, as I hid a beautiful snail shell inside -  someday it might be found?
 
-## closing_2
-It changes as people return.
 
 ## source_heading
 wall notes & sources
