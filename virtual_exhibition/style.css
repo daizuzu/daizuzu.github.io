@@ -625,3 +625,14 @@ body {
   .ask-arrow { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+@media (max-width: 520px) {
+  .topline, .endline { font-size:12px; line-height:1.5; }
+  .topline { gap:10px 16px; flex-wrap:wrap; }
+  .topline a, .endline a { display:inline-flex; min-height:44px; align-items:center; }
+  .hua-guide { font-size:12px; }
+  .unsaved-left h1 { font-size:clamp(28px,8vw,36px); }
+  .unsaved-copy { font-size:17px; line-height:1.65; }
+  .unsaved-layout { gap:30px; margin-top:32px; }
+  .unsaved-gallery { width:100%; }
+}
