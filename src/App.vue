@@ -5,6 +5,12 @@
       <div class="content">
         <router-view></router-view>
       </div>
+      
+      <footer class="site-copyright">
+        <p>© 2026 Dai. All rights reserved.</p>
+        <p>For usage permissions, please contact the author.</p>
+      </footer>
+  
     </div>
   </div>
 </template>
@@ -48,5 +54,17 @@ import HeaderNav from '@/components/HeaderNav.vue';
     height: auto;
     min-height: 90vh;
   }
+}
+/* Copyright notice */
+.site-copyright {
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #777;
+}
+
+.site-copyright p {
+  margin: 3px 0;
 }
 </style>
