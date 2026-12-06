@@ -65,10 +65,23 @@
         </div>
       </section>
     </main>
-    <footer class="page-footer"><span>dai</span><button class="back-link" type="button" data-view="home" data-home-only hidden>Return to the questions ↑</button></footer>
+<footer class="page-footer">
+  <span>dai</span>
+  <button class="back-link" type="button" data-view="home" data-home-only hidden>
+    Return to the questions ↑
+  </button>
+
+  <div class="copyright">
+    <p>© <span id="copyright-year"></span> Dai. All rights reserved.</p>
+    <p>For usage permissions, please contact the author.</p>
+  </div>
+</footer>
   </div>
   <script>
     (() => {
+      const year = document.getElementById("copyright-year");
+      if (year) year.textContent = new Date().getFullYear();
+      
       const screens = [...document.querySelectorAll("[data-screen]")];
       const knownViews = new Set(screens.map((screen) => screen.dataset.screen));
       function currentView() { const view = location.hash.slice(1); return knownViews.has(view) ? view : "home"; }
