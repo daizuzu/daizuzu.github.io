@@ -7,7 +7,7 @@
       </div>
       
       <footer class="site-copyright">
-        <p>© 2026 Dai. All rights reserved.</p>
+        <p>© {{ new Date().getFullYear() }} Dai. All rights reserved.</p>
         <p>For usage permissions, please contact the author.</p>
       </footer>
   
