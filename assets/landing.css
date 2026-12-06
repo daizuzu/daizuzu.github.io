@@ -37,3 +37,29 @@
   .home-kicker,.chapter-label,.project-question{font-size:1rem;line-height:1.5}
   .chapter-actions a,.project-question a{min-height:44px}
 }
+
+/* Copyright and footer layout */
+.page-footer {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.page-footer .back-link {
+  font-weight: 700;
+  color: #777;
+}
+
+.page-footer .copyright {
+  align-self: flex-end;
+  text-align: right;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: #aaa9a4;
+}
+
+.page-footer .copyright p {
+  margin: 0;
+}
