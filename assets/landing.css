@@ -65,10 +65,10 @@
 }
 
 
-.home-shortcuts{position:absolute;top:58%;left:50%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(.7rem,2vh,1.2rem);width:max-content;max-width:45%;margin:0;transform:translate(-50%,-50%)}
+.home-shortcuts{position:absolute;top:84%;left:50%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(.7rem,2vh,1.2rem);width:max-content;max-width:45%;margin:0;transform:translate(-50%,-50%)}
 .home-shortcut{display:inline-flex;align-items:center;gap:.4em;min-height:40px;padding:.35rem 0;color:var(--ink);font-family:"Fira Code",monospace;font-size:.76rem;letter-spacing:.015em;text-decoration:none;text-align:center}
 .home-shortcut span{color:var(--muted);transition:transform 180ms ease,color 180ms ease}
 .home-shortcut--wall{transform:translateX(-1.5rem)}
 .home-shortcut--cat{transform:translateX(1.5rem)}
 .home-shortcut:hover span,.home-shortcut:focus-visible span{color:var(--ink);transform:translate(2px,-2px)}
-@media(max-width:640px){.home-shortcuts{display:contents}.home-shortcut{align-self:center;font-size:.72rem}.home-shortcut--wall{order:2;transform:translateX(-.65rem)}.home-shortcut--cat{order:3;transform:translateX(.65rem)}.home-screen .question-choice[data-view="fashion"]{order:1}.home-screen .question-choice[data-view="other"]{order:4}}
+@media(max-width:640px){.home-shortcuts{display:contents}.home-shortcut{align-self:center;font-size:.72rem}.home-screen .question-choice[data-view="fashion"]{order:1}.home-screen .question-choice[data-view="other"]{order:2}.home-shortcut--wall{order:3;transform:translateX(-.65rem)}.home-shortcut--cat{order:4;transform:translateX(.65rem)}}
