@@ -63,3 +63,10 @@
 .page-footer .copyright p {
   margin: 0;
 }
+
+
+.home-shortcuts{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem 2rem;width:100%;margin-top:.65rem;padding-top:.45rem;border-top:1px solid var(--line)}
+.home-shortcut{display:inline-flex;align-items:center;gap:.4em;min-height:40px;padding:.35rem 0;color:var(--ink);font-family:"Fira Code",monospace;font-size:.76rem;letter-spacing:.015em;text-decoration:none}
+.home-shortcut span{color:var(--muted);transition:transform 180ms ease,color 180ms ease}
+.home-shortcut:hover span,.home-shortcut:focus-visible span{color:var(--ink);transform:translate(2px,-2px)}
+@media(max-width:640px){.home-shortcuts{display:grid;grid-template-columns:1fr;justify-content:start;gap:.15rem;margin-top:.25rem;padding-top:.55rem}.home-shortcut{font-size:.72rem}}
